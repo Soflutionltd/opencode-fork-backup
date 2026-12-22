@@ -242,7 +242,7 @@ impl Live {
         h.finish().max(1)
     }
 
-    pub(super) fn ended_run(&self, scope: &str, id: &str) -> Option<(i64, &RunOutcome)> {
+    fn ended_run(&self, scope: &str, id: &str) -> Option<(i64, &RunOutcome)> {
         match get_scoped(&self.runs, scope, id) {
             Some(LiveRun::Ended { ended_at, outcome }) => Some((*ended_at, outcome)),
             Some(LiveRun::Running { .. }) | None => None,
@@ -589,7 +589,7 @@ pub(super) fn running_fingerprint(running: &HashSet<String>) -> (u64, usize) {
     (xor, running.len())
 }
 
-pub(super) fn quiet_cache(scope: String, poll_stamp: Option<[(u64, u64); 3]>, fallback: Option<(String, (u64, usize))>, live_mode: Option<SubagentTimer>) -> Option<PollFastState> {
+fn quiet_cache(scope: String, poll_stamp: Option<[(u64, u64); 3]>, fallback: Option<(String, (u64, usize))>, live_mode: Option<SubagentTimer>) -> Option<PollFastState> {
     match (poll_stamp, fallback) {
         (Some(s), _) => Some(PollFastState::Quiet { scope, stamp: Some(s), active_sid: String::new(), running_fp: (0, 0), live_mode }),
         (None, Some((active_sid, running_fp))) => Some(PollFastState::Quiet { scope, stamp: None, active_sid, running_fp, live_mode }),
