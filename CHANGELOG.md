@@ -5,6 +5,7 @@ Release notes for OpenCode V2, newest first.
 ## Soflution Desktop 0.0.2 (2026-12-22)
 
 - Keep the sticky header state private to the session view’s recall module to fix a Rust visibility warning.
+- Use the current Rust atomic update method for audio input and document rendering.
 
 ## v2.6.6 — 2026-12-20
 
