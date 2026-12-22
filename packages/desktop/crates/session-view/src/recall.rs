@@ -178,7 +178,7 @@ pub struct Marks {
     rows: RefCell<RowMarks>,
     /// Open sticky disclosure headers (outer and nested) paired with their natural-top anchors.
     sticky: RefCell<HashMap<String, StickyMark>>,
-    pub(super) sticky_clamp: StickyClamp,
+    sticky_clamp: StickyClamp,
     touched: Cell<u64>,
     /// Monotonic counter bumped only when an already-seeded row mark's shape rotates. Live layout
     /// rect updates, new mark insertions, and LRU evictions deliberately do NOT bump this counter
@@ -309,7 +309,9 @@ impl Marks {
     /// Records the sticky session header height (`HEADER_H` or `0.0` in narrow mode) above `stack`.
     pub fn set_header(&self, h: f32) {
         self.header_h.set(h);
-        if h <= 0.0 { self.clear_clamped_sticky(); }
+        if h <= 0.0 {
+            self.clear_clamped_sticky();
+        }
     }
 
     /// Top inset (`HEADER_H` or `0.0` in narrow mode) covered by the session header over `scroll-{id}`.
